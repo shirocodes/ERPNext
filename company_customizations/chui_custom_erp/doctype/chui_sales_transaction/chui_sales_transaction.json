@@ -153,7 +153,7 @@
    "fieldname": "invoice_status",
    "fieldtype": "Select",
    "label": "Invoice Status",
-   "options": "Pending\nProcessing\nInvoiced\nFailed\nReview Required",
+   "options": "Pending\nProcessing\nInvoiced\nFailed\nReview Required\nDraft Created",
    "reqd": 1
   },
   {
@@ -188,7 +188,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-11-23 13:00:47.428835",
+ "modified": "2026-11-27 11:25:01.729597",
  "modified_by": "Administrator",
  "module": "Chui custom-erp",
  "name": "CHUI Sales Transaction",

@@ -1,0 +1,107 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-27 10:08:53.396663",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "delivery_item",
+  "receivable_account",
+  "c2c_income_account",
+  "c2c_cost_center",
+  "b2c_income_account",
+  "b2c_cost_center",
+  "sales_tax_template",
+  "auto_submit_invoice",
+  "enabled"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "delivery_item",
+   "fieldtype": "Link",
+   "label": "Delivery Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "receivable_account",
+   "fieldtype": "Link",
+   "label": "Receivable Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "c2c_income_account",
+   "fieldtype": "Link",
+   "label": "C2C Income Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "c2c_cost_center",
+   "fieldtype": "Link",
+   "label": "C2C Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "b2c_income_account",
+   "fieldtype": "Link",
+   "label": "B2C Income Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "b2c_cost_center",
+   "fieldtype": "Link",
+   "label": "B2C Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "sales_tax_template",
+   "fieldtype": "Link",
+   "label": "Sales Tax Template",
+   "options": "Sales Taxes and Charges Template"
+  },
+  {
+   "default": "0",
+   "fieldname": "auto_submit_invoice",
+   "fieldtype": "Check",
+   "label": "Auto Submit Invoice"
+  },
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-27 10:14:10.546275",
+ "modified_by": "Administrator",
+ "module": "Chui custom-erp",
+ "name": "CHUI Sales Integration Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
