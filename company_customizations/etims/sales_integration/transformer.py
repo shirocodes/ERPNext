@@ -48,12 +48,15 @@ def validate_customer(customer, service):
     if not customer.get("customer_name"):
         raise ValidationError("Missing customer name")
 
+    source = {
+        "C2C": "CUSTOMER",
+        "B2C": "COMPANY",
+    }[customer_type]
+
     return {
         **customer,
-        "external_customer_id": (
-            f"{customer_type}:{customer['customer_id']}"
-        ),
-        "kra_pin": customer.get("kra_pin") or None,
+        "external_customer_id": f"{source}:{customer['customer_id']}",
+        "tax_id": customer.get("tax_id") or None,
     }
 
 

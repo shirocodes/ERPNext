@@ -202,6 +202,30 @@ class ExtractorTests(unittest.TestCase):
 
 class TransformerTests(unittest.TestCase):
 
+    def test_customer_namespace_isolation(self):
+        c2c = transformer.transform_transaction(
+            sample_record("C2C")
+        )
+
+        b2c = transformer.transform_transaction(
+            sample_record("B2C")
+        )
+
+        self.assertEqual(
+            c2c["customer"]["external_customer_id"],
+            "CUSTOMER:802",
+        )
+
+        self.assertEqual(
+            b2c["customer"]["external_customer_id"],
+            "COMPANY:802",
+        )
+
+        self.assertNotEqual(
+            c2c["customer"]["external_customer_id"],
+            b2c["customer"]["external_customer_id"],
+        )
+
     def test_valid_c2c_transaction(self):
         transaction = transformer.transform_transaction(
             sample_record()
@@ -210,7 +234,7 @@ class TransformerTests(unittest.TestCase):
         self.assertEqual(transaction["validation_status"], "Validated")
         self.assertEqual(
             transaction["customer"]["external_customer_id"],
-            "C2C:802",
+            "CUSTOMER:802",
         )
 
     def test_valid_b2c_transaction(self):
@@ -220,7 +244,7 @@ class TransformerTests(unittest.TestCase):
 
         self.assertEqual(
             transaction["customer"]["external_customer_id"],
-            "B2C:802",
+            "COMPANY:802",
         )
 
     def test_financial_calculation(self):

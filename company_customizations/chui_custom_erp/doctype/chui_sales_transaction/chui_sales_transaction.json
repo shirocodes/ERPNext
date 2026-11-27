@@ -1,0 +1,217 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:idempotency_key",
+ "creation": "2026-11-23 10:51:45.660368",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "idempotency_key",
+  "parcel_id",
+  "parcel_number",
+  "transaction_id",
+  "service_type",
+  "customer_type",
+  "external_customer_id",
+  "customer",
+  "customer_snapshot",
+  "currency",
+  "gross_amount",
+  "net_amount",
+  "vat_rate",
+  "vat_amount",
+  "payment_channel",
+  "payment_status",
+  "payment_date",
+  "is_postpaid",
+  "invoice_status",
+  "sales_invoice",
+  "etims_submission",
+  "transaction_snapshot",
+  "last_error",
+  "extracted_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "idempotency_key",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Idempotency Key",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "parcel_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Parcel ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "parcel_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Parcel Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "transaction_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Transaction ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "service_type",
+   "fieldtype": "Select",
+   "label": "Service Type",
+   "options": "SEND",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer_type",
+   "fieldtype": "Select",
+   "label": "Customer Type",
+   "options": "C2C\nB2C",
+   "reqd": 1
+  },
+  {
+   "fieldname": "external_customer_id",
+   "fieldtype": "Data",
+   "label": "External Customer ID",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "customer_snapshot",
+   "fieldtype": "Long Text",
+   "label": "Customer Snapshot",
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "gross_amount",
+   "fieldtype": "Currency",
+   "label": "Gross Amount",
+   "reqd": 1
+  },
+  {
+   "fieldname": "net_amount",
+   "fieldtype": "Currency",
+   "label": "Net Amount",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vat_rate",
+   "fieldtype": "Percent",
+   "label": "VAT Rate",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vat_amount",
+   "fieldtype": "Currency",
+   "label": "VAT Amount",
+   "reqd": 1
+  },
+  {
+   "fieldname": "payment_channel",
+   "fieldtype": "Data",
+   "label": "Payment Channel",
+   "reqd": 1
+  },
+  {
+   "fieldname": "payment_status",
+   "fieldtype": "Data",
+   "label": "Payment Status",
+   "reqd": 1
+  },
+  {
+   "fieldname": "payment_date",
+   "fieldtype": "Datetime",
+   "label": "Payment Date",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_postpaid",
+   "fieldtype": "Check",
+   "label": "Is Postpaid"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "invoice_status",
+   "fieldtype": "Select",
+   "label": "Invoice Status",
+   "options": "Pending\nProcessing\nInvoiced\nFailed\nReview Required",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice"
+  },
+  {
+   "fieldname": "etims_submission",
+   "fieldtype": "Link",
+   "label": "eTIMS Submission",
+   "options": "CHUI eTIMS Submission"
+  },
+  {
+   "fieldname": "transaction_snapshot",
+   "fieldtype": "Long Text",
+   "label": "Transaction Snapshot",
+   "reqd": 1
+  },
+  {
+   "fieldname": "last_error",
+   "fieldtype": "Long Text",
+   "label": "Last Error"
+  },
+  {
+   "fieldname": "extracted_at",
+   "fieldtype": "Datetime",
+   "label": "Extracted At"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-23 13:00:47.428835",
+ "modified_by": "Administrator",
+ "module": "Chui custom-erp",
+ "name": "CHUI Sales Transaction",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
