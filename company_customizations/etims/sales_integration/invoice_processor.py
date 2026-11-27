@@ -186,3 +186,83 @@ def create_invoice(transaction_name):
         transaction.reload()
 
         return flag_review(transaction, str(exc))
+
+def submit_invoice(transaction_name):
+    """Submit an existing CHUI draft Sales Invoice."""
+
+    settings = frappe.get_single(SETTINGS)
+
+    if not settings.enabled:
+        return {"status": "Disabled"}
+
+    transaction = frappe.get_doc(
+        DOCTYPE,
+        transaction_name,
+        for_update=True,
+    )
+
+    if not transaction.sales_invoice:
+        return flag_review(
+            transaction,
+            "No linked Sales Invoice",
+        )
+
+    invoice = frappe.get_doc(
+        "Sales Invoice",
+        transaction.sales_invoice,
+        for_update=True,
+    )
+
+    if invoice.get(REFERENCE_FIELD) != transaction.name:
+        return flag_review(
+            transaction,
+            "Invoice reference mismatch",
+        )
+
+    if invoice.docstatus == 1:
+        return {
+            "status": "Already Submitted",
+            "sales_invoice": invoice.name,
+        }
+
+    if invoice.docstatus != 0:
+        return flag_review(
+            transaction,
+            "Invoice is not in draft state",
+        )
+
+    frappe.db.savepoint("chui_invoice_submission")
+
+    try:
+        customer = resolve_customer(transaction.name)
+
+        if (
+            customer["status"] != "Resolved"
+            or customer["customer"] != invoice.customer
+        ):
+            raise ValueError("Customer resolution mismatch")
+
+        validate_totals(invoice, transaction)
+
+        invoice.submit()
+
+        validate_totals(invoice, transaction)
+
+        transaction.invoice_status = "Invoiced"
+        transaction.last_error = None
+        transaction.save()
+
+        return {
+            "status": "Invoiced",
+            "sales_invoice": invoice.name,
+            "grand_total": invoice.grand_total,
+        }
+
+    except Exception as exc:
+        frappe.db.rollback(
+            save_point="chui_invoice_submission"
+        )
+
+        transaction.reload()
+
+        return flag_review(transaction, str(exc))
