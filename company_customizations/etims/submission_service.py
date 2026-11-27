@@ -11,6 +11,8 @@ from kenya_compliance_via_slade.kenya_compliance_via_slade.queue.identity import
 from kenya_compliance_via_slade.kenya_compliance_via_slade.queue.job_store import (
     enqueue_job,
 )
+from .validator import validate_submission
+from .payload_builder import build_payload
 
 DOCTYPE = "CHUI eTIMS Submission"
 ROUTE = "ChuiOscuSalesSubmit"
@@ -99,3 +101,128 @@ def create_mock_submission(parcel_id, transaction_id, company):
     )
 
     return submission.name
+
+def create_invoice_submission(transaction_name, test_mode=True):
+    """Create and enqueue a submission from an invoiced transaction."""
+
+    if test_mode is not True:
+        frappe.throw("Live OSCU submission is not implemented")
+
+    if not frappe.conf.get("chui_etims_mock_enabled"):
+        frappe.throw("CHUI eTIMS mock mode is disabled")
+
+    transaction = frappe.get_doc(
+        "CHUI Sales Transaction",
+        transaction_name,
+        for_update=True,
+    )
+
+    if not transaction.sales_invoice:
+        frappe.throw("Transaction has no linked Sales Invoice")
+
+    invoice = frappe.get_doc(
+        "Sales Invoice",
+        transaction.sales_invoice,
+    )
+
+    validate_submission(transaction, invoice)
+
+    raw_key = (
+        f"CHUI|{invoice.company}|"
+        f"{transaction.parcel_id}|"
+        f"{transaction.transaction_id}"
+    )
+
+    key = hashlib.sha256(raw_key.encode()).hexdigest()
+
+    existing = frappe.db.get_value(
+        DOCTYPE,
+        {"idempotency_key": key},
+        "name",
+    )
+
+    if existing:
+        submission = frappe.get_doc(DOCTYPE, existing)
+
+        if (
+            submission.sales_invoice != invoice.name
+            or submission.sales_transaction != transaction.name
+        ):
+            frappe.throw("Existing submission reference conflict")
+
+        return {
+            "status": "Already Exists",
+            "submission": submission.name,
+            "queue_job": submission.queue_job,
+            "submission_status": submission.submission_status,
+        }
+
+    frappe.db.savepoint("chui_invoice_handover")
+
+    try:
+        payload = build_payload(
+            transaction,
+            invoice,
+            test_mode=True,
+        )
+
+        submission = frappe.get_doc({
+            "doctype": DOCTYPE,
+            "parcel_id": transaction.parcel_id,
+            "transaction_id": transaction.transaction_id,
+            "idempotency_key": key,
+            "payment_status": "PAID",
+            "submission_status": "Pending",
+            "sales_transaction": transaction.name,
+            "sales_invoice": invoice.name,
+            "request_payload": frappe.as_json(payload),
+        })
+
+        submission.insert()
+
+        payload["document_name"] = submission.name
+
+        request_id = build_request_id(
+            route_key=ROUTE,
+            request_method="POST",
+            company=invoice.company,
+            settings_name=None,
+            reference_doctype=DOCTYPE,
+            reference_docname=submission.name,
+            request_data=payload,
+            page=1,
+        )
+
+        queue_name = enqueue_job({
+            "route_key": ROUTE,
+            "request_method": "POST",
+            "status": "Pending",
+            "company": invoice.company,
+            "reference_doctype": DOCTYPE,
+            "reference_docname": submission.name,
+            "request_data": frappe.as_json(payload),
+            "request_id": request_id,
+            "dedupe_key": request_id,
+        })
+
+        if not queue_name:
+            raise ValueError("Queue insertion failed")
+
+        submission.queue_job = queue_name
+        submission.submission_status = "Queued"
+        submission.save()
+
+        transaction.etims_submission = submission.name
+        transaction.save()
+
+        return {
+            "status": "Queued",
+            "submission": submission.name,
+            "queue_job": queue_name,
+        }
+
+    except Exception:
+        frappe.db.rollback(
+            save_point="chui_invoice_handover"
+        )
+        raise
