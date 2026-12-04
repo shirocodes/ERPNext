@@ -1,0 +1,309 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:merchant_name",
+ "creation": "2026-11-20 16:18:32.670179",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "merchant_reference_section",
+  "lead",
+  "ict_assessment",
+  "website",
+  "column_break_ojxm",
+  "merchant_name",
+  "marketing_complete",
+  "operations_complete",
+  "marketing_assessment_section",
+  "marketing_lead",
+  "checkout_placement_confirmed",
+  "partnerships_made",
+  "marketing_calendar_status",
+  "marketing_attachments",
+  "column_break_donh",
+  "marketing_notes",
+  "operations_assessment_section",
+  "routes_confirmed",
+  "preferred_apms",
+  "column_break_ufnq",
+  "training_event",
+  "training_done",
+  "sop_attachment",
+  "operations_lead"
+ ],
+ "fields": [
+  {
+   "fieldname": "merchant_reference_section",
+   "fieldtype": "Section Break",
+   "label": "Merchant Reference"
+  },
+  {
+   "fieldname": "lead",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Lead Reference",
+   "options": "Lead",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "ict_assessment",
+   "fieldtype": "Link",
+   "label": "ICT Assessment Reference",
+   "options": "Merchant ICT Assessment",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "lead.website",
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "website"
+  },
+  {
+   "fieldname": "column_break_ojxm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "lead.lead_name",
+   "fieldname": "merchant_name",
+   "fieldtype": "Data",
+   "label": "Merchant Name",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "marketing_complete",
+   "fieldtype": "Check",
+   "label": "Marketing Requirements Met",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "operations_complete",
+   "fieldtype": "Check",
+   "label": "Operations Requirements Met",
+   "read_only": 1
+  },
+  {
+   "fieldname": "marketing_assessment_section",
+   "fieldtype": "Section Break",
+   "label": "Marketing Assessment"
+  },
+  {
+   "fieldname": "marketing_lead",
+   "fieldtype": "Link",
+   "label": "Marketing Lead",
+   "options": "User"
+  },
+  {
+   "fieldname": "checkout_placement_confirmed",
+   "fieldtype": "Select",
+   "label": "Checkout Placement Confirmed",
+   "options": "\nYES\nNO",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "partnerships_made",
+   "fieldtype": "Select",
+   "label": "Partnerships Made",
+   "options": "\nYES\nNO"
+  },
+  {
+   "fieldname": "marketing_calendar_status",
+   "fieldtype": "Select",
+   "label": "Marketing Calendar Status",
+   "options": "\nNon-Existent\nCreated\nShared\nRejected",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "marketing_attachments",
+   "fieldtype": "Attach",
+   "label": "Supporting Attachments",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "column_break_donh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "marketing_notes",
+   "fieldtype": "Text",
+   "label": "Marketing Assessment Notes",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "operations_assessment_section",
+   "fieldtype": "Section Break",
+   "label": "Operations Assessment"
+  },
+  {
+   "fieldname": "routes_confirmed",
+   "fieldtype": "Select",
+   "label": "Routes Confirmed",
+   "options": "\nIn Talks\nConfirmed\nUnconfirmed"
+  },
+  {
+   "fieldname": "preferred_apms",
+   "fieldtype": "Table",
+   "label": "Preferred APMs",
+   "options": "Merchant Preferred APM"
+  },
+  {
+   "fieldname": "column_break_ufnq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "training_event",
+   "fieldtype": "Link",
+   "label": "Training Event",
+   "options": "Training Event",
+   "permlevel": 2
+  },
+  {
+   "fieldname": "training_done",
+   "fieldtype": "Select",
+   "label": "Merchant Training Done",
+   "options": "\nYES\nNO",
+   "permlevel": 2
+  },
+  {
+   "fieldname": "sop_attachment",
+   "fieldtype": "Attach",
+   "label": "SOP Attachment"
+  },
+  {
+   "fieldname": "operations_lead",
+   "fieldtype": "Link",
+   "label": "Operations Lead",
+   "options": "User"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-04 17:13:52.850035",
+ "modified_by": "Administrator",
+ "module": "Chui custom-erp",
+ "name": "Merchant Marketing Operations Assessment",
+ "naming_rule": "By fieldname",
+ "owner": "ictassociates@speedychui.africa",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketing",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Delivery Manager",
+   "share": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketing",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 2,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Delivery Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "permlevel": 2,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketing",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Delivery Manager",
+   "share": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 2,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "merchant_name",
+ "track_changes": 1
+}

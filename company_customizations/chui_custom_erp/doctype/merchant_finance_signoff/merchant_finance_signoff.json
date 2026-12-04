@@ -1,0 +1,323 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:merchant_name",
+ "creation": "2026-11-23 13:05:08.118891",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "merchant_reference_section",
+  "lead",
+  "column_break_gimy",
+  "merchant_name",
+  "ict_assessment_reference_section",
+  "ict_assessment",
+  "column_break_llqf",
+  "ict_status",
+  "marketing_and_operations_reference_section",
+  "marketing_operations_assessment",
+  "column_break_piae",
+  "marketing_operations_status",
+  "post_sandbox_testing_confirmation_section",
+  "testing_successful",
+  "technical_assessment_report",
+  "column_break_ppai",
+  "post_sandbox_results",
+  "contracts_and_agreements_section",
+  "contracts_agreements_fulfilled",
+  "contract_attachment",
+  "column_break_yftp",
+  "contract_notes",
+  "financial_aspects_section",
+  "financial_prerequisites_satisfied",
+  "prerequisite_notes",
+  "approved_by",
+  "column_break_iljg",
+  "finance_approval_status",
+  "rejection_reason",
+  "approved_on",
+  "production_go_ready_confirmation_section",
+  "production_go_ready"
+ ],
+ "fields": [
+  {
+   "fieldname": "merchant_reference_section",
+   "fieldtype": "Section Break",
+   "label": "Merchant Reference"
+  },
+  {
+   "fieldname": "lead",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Lead Reference",
+   "options": "Lead",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_gimy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "lead.lead_name",
+   "fieldname": "merchant_name",
+   "fieldtype": "Data",
+   "label": "Merchant Name",
+   "unique": 1
+  },
+  {
+   "fieldname": "ict_assessment_reference_section",
+   "fieldtype": "Section Break",
+   "label": "ICT Assessment Reference"
+  },
+  {
+   "fieldname": "ict_assessment",
+   "fieldtype": "Link",
+   "label": "ICT Assessment",
+   "options": "Merchant ICT Assessment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_llqf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "ict_assessment.workflow_state",
+   "fieldname": "ict_status",
+   "fieldtype": "Data",
+   "label": "ICT Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "marketing_and_operations_reference_section",
+   "fieldtype": "Section Break",
+   "label": "Marketing and Operations Reference"
+  },
+  {
+   "fieldname": "marketing_operations_assessment",
+   "fieldtype": "Link",
+   "label": "Marketing & Operations Assessment",
+   "options": "Merchant Marketing Operations Assessment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_piae",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "marketing_operations_assessment.workflow_state",
+   "fieldname": "marketing_operations_status",
+   "fieldtype": "Data",
+   "label": "Marketing & Operations Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "post_sandbox_testing_confirmation_section",
+   "fieldtype": "Section Break",
+   "label": "Post Sandbox Testing Confirmation"
+  },
+  {
+   "fetch_from": "ict_assessment.testing_successful",
+   "fieldname": "testing_successful",
+   "fieldtype": "Data",
+   "label": "Testing Successful?",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "ict_assessment.technical_assessment_report",
+   "fieldname": "technical_assessment_report",
+   "fieldtype": "Data",
+   "label": "Technical Assessment Report (file)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_ppai",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "ict_assessment.post_sandbox_results",
+   "fieldname": "post_sandbox_results",
+   "fieldtype": "Small Text",
+   "label": "Post-Sandbox Test Results",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contracts_and_agreements_section",
+   "fieldtype": "Section Break",
+   "label": "Contracts and Agreements"
+  },
+  {
+   "fieldname": "contracts_agreements_fulfilled",
+   "fieldtype": "Select",
+   "label": "Contracts & Agreements Fulfilled",
+   "options": "\nYES\nNO"
+  },
+  {
+   "fieldname": "contract_attachment",
+   "fieldtype": "Attach",
+   "label": "Contract / Agreement Attachment",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "column_break_yftp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contract_notes",
+   "fieldtype": "Small Text",
+   "label": "Contract Notes",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "financial_aspects_section",
+   "fieldtype": "Section Break",
+   "label": "Financial aspects"
+  },
+  {
+   "fieldname": "financial_prerequisites_satisfied",
+   "fieldtype": "Select",
+   "label": "Financial Prerequisites Satisfied",
+   "options": "\nYES\nNO"
+  },
+  {
+   "fieldname": "prerequisite_notes",
+   "fieldtype": "Small Text",
+   "label": "Prerequisite Notes"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_iljg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "finance_approval_status",
+   "fieldtype": "Select",
+   "label": "Finance Approval Status",
+   "options": "Pending\nApproved\nRejected",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Small Text",
+   "label": "Rejection Reason"
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Date",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "production_go_ready_confirmation_section",
+   "fieldtype": "Section Break",
+   "label": "Production Go Ready Confirmation"
+  },
+  {
+   "fieldname": "production_go_ready",
+   "fieldtype": "Select",
+   "label": "Production Go-Ready Confirmed",
+   "options": "\nYES\nNO"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-04 17:12:45.405493",
+ "modified_by": "Administrator",
+ "module": "Chui custom-erp",
+ "name": "Merchant Finance Signoff",
+ "naming_rule": "By fieldname",
+ "owner": "ictassociates@speedychui.africa",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketing",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Delivery Manager",
+   "share": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "merchant_name",
+ "track_changes": 1
+}
