@@ -1,0 +1,325 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-20 11:51:06.172887",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "lead",
+  "merchant_name",
+  "integration_type",
+  "lead_owner",
+  "column_break_diec",
+  "system_to_integrate",
+  "expected_monthly_deliveries",
+  "business_objective",
+  "organization",
+  "column_break_ifwq",
+  "technical_contact_name",
+  "technical_contact",
+  "technical_contact_email",
+  "website",
+  "technical_assessment_section",
+  "technical_assessment",
+  "integration_complexity",
+  "api_assessment_section",
+  "existing_api_available",
+  "column_break_finb",
+  "api_integration_feasible",
+  "ict_approval_section",
+  "ict_approval_status",
+  "approved_by",
+  "approved_on",
+  "column_break_euwi",
+  "failure_reason",
+  "sandbox_testing_section",
+  "sandbox_results",
+  "sandbox_completed_on",
+  "column_break_wago",
+  "testing_successful",
+  "post_sandbox_results",
+  "technical_assessment_report"
+ ],
+ "fields": [
+  {
+   "fieldname": "lead",
+   "fieldtype": "Link",
+   "in_filter": 1,
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_preview": 1,
+   "in_standard_filter": 1,
+   "label": "Lead Reference",
+   "options": "Lead",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fetch_from": "lead.lead_name",
+   "fieldname": "merchant_name",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Merchant Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "lead.custom_type_of_integration",
+   "fieldname": "integration_type",
+   "fieldtype": "Data",
+   "label": "Integration Type",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "lead.lead_owner",
+   "fieldname": "lead_owner",
+   "fieldtype": "Data",
+   "label": "Lead Owner"
+  },
+  {
+   "fieldname": "column_break_diec",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "lead.custom_system_to_integrate",
+   "fieldname": "system_to_integrate",
+   "fieldtype": "Data",
+   "label": "System to Integrate",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "lead.custom_expected_monthly_deliveries",
+   "fieldname": "expected_monthly_deliveries",
+   "fieldtype": "Data",
+   "label": "Expected Monthly Deliveries",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "lead.custom_business_integration_objective",
+   "fieldname": "business_objective",
+   "fieldtype": "Data",
+   "label": "Business Integration Objective",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "lead.company_name",
+   "fieldname": "organization",
+   "fieldtype": "Data",
+   "label": "Organization"
+  },
+  {
+   "fieldname": "column_break_ifwq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "lead.custom_technical_persons_name",
+   "fieldname": "technical_contact_name",
+   "fieldtype": "Data",
+   "label": "Technical Contact Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "lead.custom_technical_persons_contact",
+   "fieldname": "technical_contact",
+   "fieldtype": "Data",
+   "label": "Technical Contact"
+  },
+  {
+   "fetch_from": "lead.custom_merchants_technical_persons_email",
+   "fieldname": "technical_contact_email",
+   "fieldtype": "Data",
+   "label": "Technical Contact Email"
+  },
+  {
+   "fetch_from": "lead.website",
+   "fieldname": "website",
+   "fieldtype": "Data",
+   "label": "Website"
+  },
+  {
+   "fieldname": "technical_assessment_section",
+   "fieldtype": "Section Break",
+   "label": "Technical Assessment"
+  },
+  {
+   "fieldname": "technical_assessment",
+   "fieldtype": "Long Text",
+   "label": "Technical Assessment",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "integration_complexity",
+   "fieldtype": "Select",
+   "label": "Integration Complexity",
+   "options": "High\nMedium\nLow",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "api_assessment_section",
+   "fieldtype": "Section Break",
+   "label": "API Assessment"
+  },
+  {
+   "fieldname": "existing_api_available",
+   "fieldtype": "Select",
+   "label": "Existing API Available?",
+   "options": "\nYES\nNO"
+  },
+  {
+   "fieldname": "column_break_finb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "api_integration_feasible",
+   "fieldtype": "Select",
+   "label": "API Integration Feasible?",
+   "options": "\nYes\nNo\nPending Verification"
+  },
+  {
+   "fieldname": "ict_approval_section",
+   "fieldtype": "Section Break",
+   "label": "ICT Approval"
+  },
+  {
+   "default": "Pending Assessment",
+   "fieldname": "ict_approval_status",
+   "fieldtype": "Select",
+   "label": "ICT Approval Status",
+   "options": "\nPending Assessment\nApproved\nRejected\nRequires Clarification"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Date",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_euwi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "failure_reason",
+   "fieldtype": "Small Text",
+   "label": "Rejected reason"
+  },
+  {
+   "depends_on": "eval:[\"Sandbox Testing\",\"Post-Sandbox Testing\",\"ICT Approved\",\"Returned to Sales\"].includes(doc.workflow_state)",
+   "fieldname": "sandbox_testing_section",
+   "fieldtype": "Section Break",
+   "label": "Sandbox Testing"
+  },
+  {
+   "fieldname": "sandbox_results",
+   "fieldtype": "Small Text",
+   "label": "Sandbox result",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "sandbox_completed_on",
+   "fieldtype": "Date",
+   "label": "Sandbox completed on"
+  },
+  {
+   "fieldname": "column_break_wago",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "testing_successful",
+   "fieldtype": "Select",
+   "label": "Testing Successful?",
+   "options": "\nYes\nNO"
+  },
+  {
+   "depends_on": "eval:[\"Post-Sandbox Testing\",\"ICT Approved\"].includes(doc.workflow_state)",
+   "fieldname": "post_sandbox_results",
+   "fieldtype": "Small Text",
+   "label": "Post-Sandbox Test Results",
+   "permlevel": 1
+  },
+  {
+   "depends_on": "eval:[\"Post-Sandbox Testing\",\"ICT Approved\"].includes(doc.workflow_state)",
+   "fieldname": "technical_assessment_report",
+   "fieldtype": "Attach",
+   "label": "Technical Assessment Report",
+   "permlevel": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-04 17:14:16.363501",
+ "modified_by": "Administrator",
+ "module": "Chui custom-erp",
+ "name": "Merchant ICT Assessment",
+ "owner": "ictassociates@speedychui.africa",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Marketing",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Delivery Manager",
+   "share": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "merchant_name",
+ "track_changes": 1
+}

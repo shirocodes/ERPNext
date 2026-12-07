@@ -140,7 +140,56 @@ has_permission = {
 		"Approval Request":"company_customizations.approvals.permissions.has_approval_request_permission"
 		#"Event": "frappe.desk.doctype.event.event.has_permission",
 }
-
+fixtures = [
+    {
+        "dt": "Workflow",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "ICT Assessment Workflow",
+                    "Lead Sales Workflow",
+                    "Marketing Operations Workflow",
+                    "Finance Signoff Workflow",
+                ],
+            ]
+        ],
+    },{
+        "dt": "Server Script",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "ICT after save",
+                    "Finance Check from Marketing Ops",
+                    "Marketing Operations Gate",
+                    "Finance Signoff Gate",
+                    "Lead ICT Handover",
+                    "Lead Sales Gate",
+                    "ICT Assessment Gate",
+                ],
+            ]
+        ],
+    },{
+        "dt": "Notification",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "Lead – Handed Over to ICT",
+                    "Finance – Decision",
+                    "ICT – Stage Changed",
+                    "Marketing Ops – New Assessment",
+                    "Finance – Signoff Required",
+                    "Lead – Sales Review Required"
+                ],
+            ]
+        ],
+    }
+]
 # DocType Class
 # ---------------
 # Override standard doctype classes
