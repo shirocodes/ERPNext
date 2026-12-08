@@ -148,7 +148,7 @@
    "fieldname": "preferred_apms",
    "fieldtype": "Table",
    "label": "Preferred APMs",
-   "options": "Merchant Preferred APM"
+   "options": "Preferred APMs"
   },
   {
    "fieldname": "column_break_ufnq",
@@ -183,8 +183,8 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-04 17:13:52.850035",
- "modified_by": "Administrator",
+ "modified": "2026-12-07 16:14:32.415325",
+ "modified_by": "ictassociates@speedychui.africa",
  "module": "Chui custom-erp",
  "name": "Merchant Marketing Operations Assessment",
  "naming_rule": "By fieldname",
