@@ -159,7 +159,12 @@ fixtures = [
                     "Lead ICT Handover",
                     "Lead Sales Gate",
                     "ICT Assessment Gate",
-					"Post Parcel"
+					"Post Parcel",
+					"update_customer",
+					"create_customer",
+					"get_customers",
+					"customer  data update",
+					"Company data update"
                 ],
             ]
         ],
