@@ -19,9 +19,18 @@ def process_job(job_name: str) -> dict:
         frappe.throw("Invalid CHUI submission reference")
 
     payload = frappe.parse_json(job.request_data)
+    mode = payload.get("mode", "mock")
 
-    if payload.get("test_mode") is not True:
-        frappe.throw("Only mock jobs are allowed")
+    if mode == "sandbox":
+        from .oscu_sandbox import process_sandbox_job
+
+        return process_sandbox_job(job)
+
+    if mode != "mock" or payload.get("test_mode") is not True:
+        frappe.throw("Invalid CHUI dispatch mode")
+
+    if not frappe.conf.get("chui_etims_mock_enabled"):
+        frappe.throw("CHUI eTIMS mock mode is disabled")
 
     submission = frappe.get_doc(
         "CHUI eTIMS Submission",

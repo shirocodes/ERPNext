@@ -14,7 +14,12 @@
   "b2c_cost_center",
   "sales_tax_template",
   "auto_submit_invoice",
-  "enabled"
+  "enabled",
+  "oscu_environment",
+  "oscu_tin",
+  "oscu_bhf_id",
+  "oscu_cmc_key",
+  "oscu_sandbox_item_code"
  ],
  "fields": [
   {
@@ -76,13 +81,41 @@
    "fieldname": "enabled",
    "fieldtype": "Check",
    "label": "Enabled"
+  },
+  {
+   "default": "Sandbox",
+   "fieldname": "oscu_environment",
+   "fieldtype": "Select",
+   "label": "Oscu environment",
+   "options": "Sandbox\nProduction"
+  },
+  {
+   "fieldname": "oscu_tin",
+   "fieldtype": "Data",
+   "label": "Oscu tin"
+  },
+  {
+   "fieldname": "oscu_bhf_id",
+   "fieldtype": "Data",
+   "label": "Oscu bhf id"
+  },
+  {
+   "fieldname": "oscu_cmc_key",
+   "fieldtype": "Password",
+   "label": "Oscu cmc key"
+  },
+  {
+   "default": "KE3OUNO0000024",
+   "fieldname": "oscu_sandbox_item_code",
+   "fieldtype": "Data",
+   "label": "OSCU SANDBOX ITEM CODE"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-11-27 10:14:10.546275",
+ "modified": "2026-12-10 09:04:42.696458",
  "modified_by": "Administrator",
  "module": "Chui custom-erp",
  "name": "CHUI Sales Integration Settings",

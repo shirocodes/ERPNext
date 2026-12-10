@@ -65,7 +65,7 @@ def create_mock_submission(parcel_id, transaction_id, company):
         "company": company,
         "parcel_id": parcel_id,
         "transaction_id": transaction_id,
-        "test_mode": True,
+        "test_mode": (mode == "mock") or test_mode,
     }
 
     request_id = build_request_id(
@@ -102,14 +102,22 @@ def create_mock_submission(parcel_id, transaction_id, company):
 
     return submission.name
 
-def create_invoice_submission(transaction_name, test_mode=True):
+def create_invoice_submission(transaction_name, test_mode=True, *, mode="mock"):
     """Create and enqueue a submission from an invoiced transaction."""
 
-    if test_mode is not True:
-        frappe.throw("Live OSCU submission is not implemented")
+    """Create or reuse the submission for one invoiced CHUI sale."""
+    if mode not in {"mock", "sandbox"}:
+        frappe.throw("Unsupported CHUI submission mode")
 
-    if not frappe.conf.get("chui_etims_mock_enabled"):
-        frappe.throw("CHUI eTIMS mock mode is disabled")
+    if mode == "mock":
+        if test_mode is not True:
+            frappe.throw("Use mode='sandbox' for sandbox submissions")
+        if not frappe.conf.get("chui_etims_mock_enabled"):
+            frappe.throw("CHUI eTIMS mock mode is disabled")
+    else:
+        settings = frappe.get_single("CHUI Sales Integration Settings")
+        if settings.oscu_environment != "Sandbox":
+            frappe.throw("CHUI OSCU environment must be Sandbox")
 
     transaction = frappe.get_doc(
         "CHUI Sales Transaction",
@@ -124,8 +132,6 @@ def create_invoice_submission(transaction_name, test_mode=True):
         "Sales Invoice",
         transaction.sales_invoice,
     )
-
-    validate_submission(transaction, invoice)
 
     raw_key = (
         f"CHUI|{invoice.company}|"
@@ -144,6 +150,9 @@ def create_invoice_submission(transaction_name, test_mode=True):
     if existing:
         submission = frappe.get_doc(DOCTYPE, existing)
 
+        if (submission.get("submission_mode") or "mock") != mode:
+            frappe.throw("This sale already has a submission in a different mode")
+
         if (
             submission.sales_invoice != invoice.name
             or submission.sales_transaction != transaction.name
@@ -157,13 +166,41 @@ def create_invoice_submission(transaction_name, test_mode=True):
             "submission_status": submission.submission_status,
         }
 
+    validate_submission(transaction, invoice)
+    
+    reference = None
+    invoice_number = None
+
+    if mode == "sandbox":
+        from .oscu_sandbox import validate_sandbox_sale
+
+        validate_sandbox_sale(transaction, invoice)
+
+        reference = invoice.name
+        if len(reference) > 50:
+            frappe.throw("Sales Invoice name exceeds the OSCU reference length")
+
+        # Use the numeric suffix of the existing ERPNext invoice series.
+        # Reserve this number range for CHUI on the sandbox device.
+        suffix = reference.rsplit("-", 1)[-1]
+        if not suffix.isascii() or not suffix.isdecimal() or int(suffix) <= 0:
+            frappe.throw("Sales Invoice requires a positive numeric series suffix")
+
+        invoice_number = str(int(suffix))
+
+        if frappe.db.exists(DOCTYPE, {
+            "submission_mode": "sandbox",
+            "oscu_invoice_number": invoice_number,
+        }):
+            frappe.throw("OSCU invoice number already used by a sandbox submission")
+
     frappe.db.savepoint("chui_invoice_handover")
 
     try:
         payload = build_payload(
             transaction,
             invoice,
-            test_mode=True,
+            test_mode=((mode == "mock") or test_mode),
         )
 
         submission = frappe.get_doc({
@@ -176,6 +213,9 @@ def create_invoice_submission(transaction_name, test_mode=True):
             "sales_transaction": transaction.name,
             "sales_invoice": invoice.name,
             "request_payload": frappe.as_json(payload),
+            "submission_mode": mode,
+            "oscu_invoice_reference": reference,
+            "oscu_invoice_number": invoice_number,
         })
 
         submission.insert()
