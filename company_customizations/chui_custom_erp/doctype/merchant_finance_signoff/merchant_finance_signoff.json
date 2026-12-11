@@ -127,7 +127,7 @@
   {
    "fetch_from": "ict_assessment.technical_assessment_report",
    "fieldname": "technical_assessment_report",
-   "fieldtype": "Data",
+   "fieldtype": "Attach",
    "label": "Technical Assessment Report (file)",
    "read_only": 1
   },
@@ -230,8 +230,8 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-04 17:12:45.405493",
- "modified_by": "Administrator",
+ "modified": "2026-12-10 14:58:27.710554",
+ "modified_by": "ictassociates@speedychui.africa",
  "module": "Chui custom-erp",
  "name": "Merchant Finance Signoff",
  "naming_rule": "By fieldname",

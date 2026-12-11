@@ -23,9 +23,8 @@
   "technical_assessment",
   "integration_complexity",
   "api_assessment_section",
-  "existing_api_available",
-  "column_break_finb",
   "api_integration_feasible",
+  "column_break_finb",
   "ict_approval_section",
   "ict_approval_status",
   "approved_by",
@@ -162,12 +161,6 @@
    "label": "API Assessment"
   },
   {
-   "fieldname": "existing_api_available",
-   "fieldtype": "Select",
-   "label": "Existing API Available?",
-   "options": "\nYES\nNO"
-  },
-  {
    "fieldname": "column_break_finb",
    "fieldtype": "Column Break"
   },
@@ -256,8 +249,8 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-04 17:14:16.363501",
- "modified_by": "Administrator",
+ "modified": "2026-12-10 13:29:27.986266",
+ "modified_by": "ictassociates@speedychui.africa",
  "module": "Chui custom-erp",
  "name": "Merchant ICT Assessment",
  "owner": "ictassociates@speedychui.africa",
