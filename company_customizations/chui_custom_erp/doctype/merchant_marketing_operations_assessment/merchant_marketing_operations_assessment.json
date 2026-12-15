@@ -29,7 +29,20 @@
   "training_event",
   "training_done",
   "sop_attachment",
-  "operations_lead"
+  "operations_lead",
+  "progress_tracker_tab",
+  "progress_overview_section",
+  "progress_overview_html",
+  "section_break_krnr",
+  "marketing_progress_status",
+  "column_break_bsva",
+  "operations_progress_status",
+  "notes_section",
+  "add_progress_note",
+  "progress_notes_html",
+  "tasks_section",
+  "add_progress_task",
+  "progress_tasks_html"
  ],
  "fields": [
   {
@@ -178,12 +191,81 @@
    "fieldtype": "Link",
    "label": "Operations Lead",
    "options": "User"
+  },
+  {
+   "fieldname": "progress_tracker_tab",
+   "fieldtype": "Tab Break",
+   "label": "Progress Tracker"
+  },
+  {
+   "fieldname": "progress_overview_section",
+   "fieldtype": "Section Break",
+   "label": "Progress overview"
+  },
+  {
+   "fieldname": "progress_overview_html",
+   "fieldtype": "HTML",
+   "label": "Progress Overview HTML"
+  },
+  {
+   "default": "Not Started",
+   "fieldname": "operations_progress_status",
+   "fieldtype": "Select",
+   "label": "Operations Progress Status",
+   "options": "Not Started\nIn Progress\nWaiting on Merchant\nWaiting on Another Department\nBlocked\nReady to Move On",
+   "permlevel": 2
+  },
+  {
+   "default": "Not Started",
+   "fieldname": "marketing_progress_status",
+   "fieldtype": "Select",
+   "label": "Marketing progress status",
+   "options": "Not Started\nIn Progress\nWaiting on Merchant\nWaiting on Another Department\nBlocked\nReady to Move On",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "add_progress_note",
+   "fieldtype": "Button",
+   "label": "Add Progress Note"
+  },
+  {
+   "fieldname": "progress_notes_html",
+   "fieldtype": "HTML",
+   "label": "Progress Notes HTML"
+  },
+  {
+   "fieldname": "tasks_section",
+   "fieldtype": "Section Break",
+   "label": "Tasks"
+  },
+  {
+   "fieldname": "add_progress_task",
+   "fieldtype": "Button",
+   "label": "Add Progress Task"
+  },
+  {
+   "fieldname": "progress_tasks_html",
+   "fieldtype": "HTML",
+   "label": "Progress Tasks HTML"
+  },
+  {
+   "fieldname": "section_break_krnr",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_bsva",
+   "fieldtype": "Column Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-07 16:14:32.415325",
+ "modified": "2026-12-14 14:11:53.502337",
  "modified_by": "ictassociates@speedychui.africa",
  "module": "Chui custom-erp",
  "name": "Merchant Marketing Operations Assessment",

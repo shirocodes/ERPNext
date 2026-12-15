@@ -37,7 +37,17 @@
   "column_break_wago",
   "testing_successful",
   "post_sandbox_results",
-  "technical_assessment_report"
+  "technical_assessment_report",
+  "progress_tracker_tab",
+  "progress_overview_section",
+  "progress_overview_html",
+  "progress_status",
+  "notes_section",
+  "add_progress_note",
+  "progress_notes_html",
+  "tasks_section",
+  "add_progress_task",
+  "progress_tasks_html"
  ],
  "fields": [
   {
@@ -244,12 +254,64 @@
    "fieldtype": "Attach",
    "label": "Technical Assessment Report",
    "permlevel": 1
+  },
+  {
+   "fieldname": "progress_tracker_tab",
+   "fieldtype": "Tab Break",
+   "label": "Progress Tracker"
+  },
+  {
+   "fieldname": "progress_overview_section",
+   "fieldtype": "Section Break",
+   "label": "Progress overview"
+  },
+  {
+   "fieldname": "progress_overview_html",
+   "fieldtype": "HTML",
+   "label": "Progress Overview HTML"
+  },
+  {
+   "default": "Not Started",
+   "fieldname": "progress_status",
+   "fieldtype": "Select",
+   "label": "Progress Status",
+   "options": "Not Started\nIn Progress\nWaiting on Merchant\nWaiting on Another Department\nBlocked\nReady to Move On"
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "add_progress_note",
+   "fieldtype": "Button",
+   "label": "Add Progress Note"
+  },
+  {
+   "fieldname": "progress_notes_html",
+   "fieldtype": "HTML",
+   "label": "Progress Notes HTML"
+  },
+  {
+   "fieldname": "tasks_section",
+   "fieldtype": "Section Break",
+   "label": "Tasks"
+  },
+  {
+   "fieldname": "add_progress_task",
+   "fieldtype": "Button",
+   "label": "Add Progress Task"
+  },
+  {
+   "fieldname": "progress_tasks_html",
+   "fieldtype": "HTML",
+   "label": "Progress Tasks HTML"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-10 13:29:27.986266",
+ "modified": "2026-12-14 14:11:16.352998",
  "modified_by": "ictassociates@speedychui.africa",
  "module": "Chui custom-erp",
  "name": "Merchant ICT Assessment",
@@ -305,6 +367,15 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1
   }
  ],
  "row_format": "Dynamic",

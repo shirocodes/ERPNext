@@ -37,7 +37,17 @@
   "rejection_reason",
   "approved_on",
   "production_go_ready_confirmation_section",
-  "production_go_ready"
+  "production_go_ready",
+  "progress_tracker_tab",
+  "progress_overview_section",
+  "progress_overview_html",
+  "progress_status",
+  "notes_section",
+  "add_progress_note",
+  "progress_notes_html",
+  "tasks_section",
+  "add_progress_task",
+  "progress_tasks_html"
  ],
  "fields": [
   {
@@ -225,6 +235,58 @@
    "fieldtype": "Select",
    "label": "Production Go-Ready Confirmed",
    "options": "\nYES\nNO"
+  },
+  {
+   "fieldname": "progress_tracker_tab",
+   "fieldtype": "Tab Break",
+   "label": "Progress Tracker"
+  },
+  {
+   "fieldname": "progress_overview_section",
+   "fieldtype": "Section Break",
+   "label": "Progress overview"
+  },
+  {
+   "fieldname": "progress_overview_html",
+   "fieldtype": "HTML",
+   "label": "Progress Overview HTML"
+  },
+  {
+   "default": "Not Started",
+   "fieldname": "progress_status",
+   "fieldtype": "Select",
+   "label": "Progress Status",
+   "options": "Not Started\nIn Progress\nWaiting on Merchant\nWaiting on Another Department\nBlocked\nReady to Move On"
+  },
+  {
+   "fieldname": "notes_section",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "add_progress_note",
+   "fieldtype": "Button",
+   "label": "Add Progress Note"
+  },
+  {
+   "fieldname": "progress_notes_html",
+   "fieldtype": "HTML",
+   "label": "Progress Notes HTML"
+  },
+  {
+   "fieldname": "tasks_section",
+   "fieldtype": "Section Break",
+   "label": "Tasks"
+  },
+  {
+   "fieldname": "add_progress_task",
+   "fieldtype": "Button",
+   "label": "Add Progress Task"
+  },
+  {
+   "fieldname": "progress_tasks_html",
+   "fieldtype": "HTML",
+   "label": "Progress Tasks HTML"
   }
  ],
  "grid_page_length": 50,
