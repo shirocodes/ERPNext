@@ -55,7 +55,7 @@ def validate_customer(customer, service):
 
     return {
         **customer,
-        "external_customer_id": f"{source}:{customer['customer_id']}",
+        "external_customer_id": f"{customer_type}:{customer['customer_id']}",
         "tax_id": customer.get("tax_id") or None,
     }
 

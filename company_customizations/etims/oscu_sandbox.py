@@ -17,6 +17,25 @@ CLAIM_TIMEOUT_SECONDS = 120
 # and unfamiliar codes stay Unknown until reconciled.
 REJECTION_CODES = {"900", "901", "903", "910", "911", "912"}
 
+PAYMENT_METHOD_CODES = {
+    "CASH": "01",
+    "CREDIT": "02",
+    "CASH/CREDIT": "03",
+    "BANK CHECK": "04",
+    "CHEQUE": "04",
+    "DEBIT CARD": "05",
+    "CREDIT CARD": "05",
+    "CARD": "05",
+    "MPESA": "06",
+    "M-PESA": "06",
+    "M PESA": "06",
+    "MOBILE MONEY": "06",
+    "AIRTEL MONEY": "06",
+    "T-KASH": "06",
+    "TKASH": "06",
+    "OTHER": "07",
+}
+
 
 def validate_sandbox_sale(transaction, invoice):
     if (
@@ -66,7 +85,9 @@ def build_sales_request(submission, transaction, invoice, settings):
     # Supply the KRA payment code verified for the source payment channel.
     payment_channel = (transaction.payment_channel or "").strip()
     payment_codes = frappe.conf.get("chui_oscu_payment_codes") or {}
-    payment_code = payment_codes.get(payment_channel)
+    payment_code = resolve_payment_code(
+        transaction.payment_channel
+    )
     if not isinstance(payment_code, str) or not re.fullmatch(r"\d{2}", payment_code):
         frappe.throw("Configure the OSCU payment code for this payment channel")
 
@@ -173,16 +194,40 @@ def send_sales_request(device, payload):
 
 def process_sandbox_job(job):
     submission = frappe.get_doc(SUBMISSION, job.reference_docname, for_update=True)
-    if submission.submission_mode != "sandbox" or submission.queue_job != job.name:
-        frappe.throw("Sandbox job does not match the linked submission")
+
+    submission_mode = (
+        submission.get("submission_mode") or ""
+    ).strip().lower()
+
+    if (
+        submission_mode != "sandbox"
+        or submission.queue_job != job.name
+    ):
+        frappe.throw(
+            "Sandbox job does not match the linked submission"
+        )
 
     status = submission.submission_status
-    if status == "Submitted":
-        return {"status": "sandbox_success"}
-    if status == "Failed":
-        return {"status": "sandbox_rejected"}
-    if status == "Unknown":
-        return {"status": "sandbox_unknown"}
+    if submission.submission_status == "Submitted":
+        return {
+            "status": "sandbox_success",
+            "submission": submission.name,
+            "already_processed": True,
+        }
+
+    if submission.submission_status == "Failed":
+        return {
+            "status": "sandbox_rejected",
+            "submission": submission.name,
+            "already_processed": True,
+        }
+
+    if submission.submission_status == "Unknown":
+        return {
+            "status": "sandbox_unknown",
+            "submission": submission.name,
+            "reconciliation_required": True,
+        }
 
     if submission.oscu_send_token:
         claimed_at = get_datetime(submission.oscu_send_claimed_at)
@@ -279,3 +324,19 @@ def process_sandbox_job(job):
             })
             frappe.db.commit()
         return {"status": "sandbox_unknown"}
+
+
+def resolve_payment_code(payment_channel):
+    """Map a CHUI payment channel to the KRA payment method code."""
+
+    channel = str(payment_channel or "").strip().upper()
+
+    payment_code = PAYMENT_METHOD_CODES.get(channel)
+
+    if not payment_code:
+        frappe.throw(
+            f"Unsupported OSCU payment channel: "
+            f"{payment_channel or 'Not provided'}"
+        )
+
+    return payment_code

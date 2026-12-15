@@ -203,6 +203,13 @@ def create_invoice_submission(transaction_name, test_mode=True, *, mode="mock"):
             test_mode=((mode == "mock") or test_mode),
         )
 
+        invoice_reference = invoice.name
+
+        payload.update({
+            "submission_mode": mode,
+            "oscu_invoice_reference": invoice_reference,
+        })
+
         submission = frappe.get_doc({
             "doctype": DOCTYPE,
             "parcel_id": transaction.parcel_id,
@@ -210,12 +217,11 @@ def create_invoice_submission(transaction_name, test_mode=True, *, mode="mock"):
             "idempotency_key": key,
             "payment_status": "PAID",
             "submission_status": "Pending",
+            "submission_mode": mode,
+            "oscu_invoice_reference": invoice_reference,
             "sales_transaction": transaction.name,
             "sales_invoice": invoice.name,
             "request_payload": frappe.as_json(payload),
-            "submission_mode": mode,
-            "oscu_invoice_reference": reference,
-            "oscu_invoice_number": invoice_number,
         })
 
         submission.insert()
