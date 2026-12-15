@@ -131,6 +131,10 @@ has_permission = {
 		"Approval Request":"company_customizations.approvals.permissions.has_approval_request_permission"
 		#"Event": "frappe.desk.doctype.event.event.has_permission",
 }
+CUSTOMIZED_DOCTYPES = [
+    "Customer",
+    "Chui Parcels",
+]
 fixtures = [
     {
         "dt": "Workflow",
@@ -185,6 +189,17 @@ fixtures = [
                 ],
             ]
         ],
+    },{
+        "dt": "Custom Field",
+        "filters": [["dt", "in", CUSTOMIZED_DOCTYPES]],
+    },
+    {
+        "dt": "Property Setter",
+        "filters": [["doc_type", "in", CUSTOMIZED_DOCTYPES]],
+    },
+    {
+        "dt": "Client Script",
+        "filters": [["dt", "in", CUSTOMIZED_DOCTYPES]],
     },{
         "dt": "DocType",
         "filters": [
