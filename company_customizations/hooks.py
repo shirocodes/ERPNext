@@ -147,6 +147,7 @@ fixtures = [
                     "Lead Sales Workflow",
                     "Marketing Operations Workflow",
                     "Finance Signoff Workflow",
+                    "Contract Approval Workflow"
                 ],
             ]
         ],
@@ -169,7 +170,10 @@ fixtures = [
 					"create_customer",
 					"get_customers",
 					"customer  data update",
-					"Company data update"
+					"Company data update",
+                    "Contract Record - Protect Submitted Documents",
+                    "Contract Record - Before Submit",
+                    "Contract Record - Before Save"
                 ],
             ]
         ],
