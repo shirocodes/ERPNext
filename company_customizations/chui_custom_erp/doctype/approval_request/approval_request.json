@@ -67,8 +67,7 @@
    "fieldname": "assigned_approver",
    "fieldtype": "Link",
    "label": "Assigned Approver",
-   "options": "User",
-   "read_only": 1
+   "options": "User"
   },
   {
    "fieldname": "reason",
@@ -117,7 +116,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-10-18 18:52:59.986491",
+ "modified": "2026-12-16 12:30:24.781966",
  "modified_by": "Administrator",
  "module": "Chui custom-erp",
  "name": "Approval Request",

@@ -305,7 +305,7 @@
   "doctype": "Workflow",
   "document_type": "Merchant ICT Assessment",
   "is_active": 1,
-  "modified": "2026-12-09 13:09:58.933393",
+  "modified": "2026-12-16 12:37:13.680085",
   "name": "ICT Assessment Workflow",
   "override_status": 0,
   "send_email_alert": 0,
@@ -522,7 +522,7 @@
   "doctype": "Workflow",
   "document_type": "Merchant Marketing Operations Assessment",
   "is_active": 1,
-  "modified": "2026-12-15 16:43:17.276033",
+  "modified": "2026-12-16 12:37:59.330161",
   "name": "Marketing Operations Workflow",
   "override_status": 0,
   "send_email_alert": 0,
@@ -544,7 +544,39 @@
     "workflow_builder_id": null
    },
    {
-    "allow_edit": "System Manager",
+    "allow_edit": "Sales User",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Marketing Operations Workflow",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "send_email": 1,
+    "state": "Pending Assessment",
+    "update_field": null,
+    "update_value": null,
+    "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "Marketing",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Marketing Operations Workflow",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "send_email": 1,
+    "state": "Pending Assessment",
+    "update_field": null,
+    "update_value": null,
+    "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "Sales User",
     "avoid_status_override": 0,
     "doc_status": "0",
     "is_optional_state": 0,
@@ -560,7 +592,7 @@
     "workflow_builder_id": null
    },
    {
-    "allow_edit": "System Manager",
+    "allow_edit": "Marketing",
     "avoid_status_override": 0,
     "doc_status": "0",
     "is_optional_state": 0,
@@ -576,7 +608,7 @@
     "workflow_builder_id": null
    },
    {
-    "allow_edit": "System Manager",
+    "allow_edit": "Marketing",
     "avoid_status_override": 0,
     "doc_status": "0",
     "is_optional_state": 0,
@@ -592,7 +624,7 @@
     "workflow_builder_id": null
    },
    {
-    "allow_edit": "System Manager",
+    "allow_edit": "Marketing",
     "avoid_status_override": 0,
     "doc_status": "0",
     "is_optional_state": 0,
@@ -612,7 +644,7 @@
    {
     "action": "Start assessment",
     "allow_self_approval": 1,
-    "allowed": "System Manager",
+    "allowed": "Marketing",
     "condition": null,
     "next_state": "In assessment",
     "parent": "Marketing Operations Workflow",
@@ -625,7 +657,7 @@
    {
     "action": "Start assessment",
     "allow_self_approval": 1,
-    "allowed": "System Manager",
+    "allowed": "Sales User",
     "condition": null,
     "next_state": "In assessment",
     "parent": "Marketing Operations Workflow",
@@ -638,7 +670,7 @@
    {
     "action": "Mark ready for signoff",
     "allow_self_approval": 1,
-    "allowed": "System Manager",
+    "allowed": "Marketing",
     "condition": null,
     "next_state": "Ready for Signoff",
     "parent": "Marketing Operations Workflow",
@@ -651,7 +683,7 @@
    {
     "action": "Mark ready for signoff",
     "allow_self_approval": 1,
-    "allowed": "Sales Manager",
+    "allowed": "Sales User",
     "condition": null,
     "next_state": "Ready for Signoff",
     "parent": "Marketing Operations Workflow",
@@ -664,7 +696,7 @@
    {
     "action": "Complete assessment",
     "allow_self_approval": 1,
-    "allowed": "System Manager",
+    "allowed": "Marketing",
     "condition": null,
     "next_state": "Completed",
     "parent": "Marketing Operations Workflow",
@@ -677,7 +709,7 @@
    {
     "action": "Return Assessment",
     "allow_self_approval": 1,
-    "allowed": "System Manager",
+    "allowed": "Sales User",
     "condition": null,
     "next_state": "In assessment",
     "parent": "Marketing Operations Workflow",
@@ -697,7 +729,7 @@
   "doctype": "Workflow",
   "document_type": "Merchant Finance Signoff",
   "is_active": 1,
-  "modified": "2026-12-15 16:42:34.849270",
+  "modified": "2026-12-16 12:21:18.331948",
   "name": "Finance Signoff Workflow",
   "override_status": 0,
   "send_email_alert": 0,
@@ -762,6 +794,22 @@
     "parenttype": "Workflow",
     "send_email": 1,
     "state": "Rejected",
+    "update_field": null,
+    "update_value": null,
+    "workflow_builder_id": null
+   },
+   {
+    "allow_edit": "Sales User",
+    "avoid_status_override": 0,
+    "doc_status": "0",
+    "is_optional_state": 0,
+    "message": null,
+    "next_action_email_template": null,
+    "parent": "Finance Signoff Workflow",
+    "parentfield": "states",
+    "parenttype": "Workflow",
+    "send_email": 1,
+    "state": "Pending Signoff",
     "update_field": null,
     "update_value": null,
     "workflow_builder_id": null
