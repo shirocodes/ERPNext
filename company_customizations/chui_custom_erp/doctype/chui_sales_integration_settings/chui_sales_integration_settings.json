@@ -21,7 +21,8 @@
   "oscu_tin",
   "oscu_bhf_id",
   "oscu_cmc_key",
-  "oscu_sandbox_item_code"
+  "oscu_sandbox_item_code",
+  "oscu_sandbox_url"
  ],
  "fields": [
   {
@@ -127,13 +128,18 @@
    "fieldname": "accounting_fields_section",
    "fieldtype": "Section Break",
    "label": "Accounting fields"
+  },
+  {
+   "fieldname": "oscu_sandbox_url",
+   "fieldtype": "Data",
+   "label": "OSCU sandbox url"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-14 12:35:08.024074",
+ "modified": "2026-12-18 09:32:57.771562",
  "modified_by": "Administrator",
  "module": "Chui custom-erp",
  "name": "CHUI Sales Integration Settings",

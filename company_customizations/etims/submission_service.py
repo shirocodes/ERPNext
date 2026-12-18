@@ -150,7 +150,7 @@ def create_invoice_submission(transaction_name, test_mode=True, *, mode="mock"):
     if existing:
         submission = frappe.get_doc(DOCTYPE, existing)
 
-        if (submission.get("submission_mode") or "mock") != mode:
+        if (submission.get("submission_mode") or "mock").strip().lower() != mode:
             frappe.throw("This sale already has a submission in a different mode")
 
         if (
@@ -167,7 +167,7 @@ def create_invoice_submission(transaction_name, test_mode=True, *, mode="mock"):
         }
 
     validate_submission(transaction, invoice)
-    
+
     reference = None
     invoice_number = None
 
@@ -200,7 +200,7 @@ def create_invoice_submission(transaction_name, test_mode=True, *, mode="mock"):
         payload = build_payload(
             transaction,
             invoice,
-            test_mode=((mode == "mock") or test_mode),
+            test_mode=(mode == "mock"),
         )
 
         invoice_reference = invoice.name
@@ -208,6 +208,7 @@ def create_invoice_submission(transaction_name, test_mode=True, *, mode="mock"):
         payload.update({
             "submission_mode": mode,
             "oscu_invoice_reference": invoice_reference,
+			"oscu_invoice_number": invoice_number
         })
 
         submission = frappe.get_doc({
@@ -219,6 +220,7 @@ def create_invoice_submission(transaction_name, test_mode=True, *, mode="mock"):
             "submission_status": "Pending",
             "submission_mode": mode,
             "oscu_invoice_reference": invoice_reference,
+			"oscu_invoice_number": invoice_number,
             "sales_transaction": transaction.name,
             "sales_invoice": invoice.name,
             "request_payload": frappe.as_json(payload),
