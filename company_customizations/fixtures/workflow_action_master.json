@@ -1,0 +1,261 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-04-10 18:40:53.834255",
+  "name": "Approve",
+  "workflow_action_name": "Approve"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-04-10 18:40:53.836080",
+  "name": "Reject",
+  "workflow_action_name": "Reject"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-04-10 18:40:53.837180",
+  "name": "Review",
+  "workflow_action_name": "Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-09-22 10:11:14.709193",
+  "name": "Start Inspection",
+  "workflow_action_name": "Start Inspection"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-09-22 10:11:52.140036",
+  "name": "Submit Findings to Network Team",
+  "workflow_action_name": "Submit Findings to Network Team"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-09-22 10:14:57.152922",
+  "name": "Complete Inspection",
+  "workflow_action_name": "Complete Inspection"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-10-07 09:36:01.599835",
+  "name": "Reopen",
+  "workflow_action_name": "Reopen"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:51:18.889074",
+  "name": "Start Finance Review",
+  "workflow_action_name": "Start Finance Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:51:57.309092",
+  "name": "Resubmit for Review",
+  "workflow_action_name": "Resubmit for Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:52:18.163661",
+  "name": "Start assessment",
+  "workflow_action_name": "Start assessment"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:52:37.767599",
+  "name": "Mark ready for signoff",
+  "workflow_action_name": "Mark ready for signoff"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:52:50.899485",
+  "name": "Complete assessment",
+  "workflow_action_name": "Complete assessment"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:53:06.679165",
+  "name": "Return Assessment",
+  "workflow_action_name": "Return Assessment"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:53:34.452404",
+  "name": "Start ICT Assessment",
+  "workflow_action_name": "Start ICT Assessment"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:53:53.199098",
+  "name": "Fail and Return to Sales",
+  "workflow_action_name": "Fail and Return to Sales"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:54:29.633571",
+  "name": "Start Sandbox Testing",
+  "workflow_action_name": "Start Sandbox Testing"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:54:58.501452",
+  "name": "Complete Sandbox Testing",
+  "workflow_action_name": "Complete Sandbox Testing"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:55:48.279614",
+  "name": "Return to ICT Assessment",
+  "workflow_action_name": "Return to ICT Assessment"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:56:27.833927",
+  "name": "Return to Sandbox Testing",
+  "workflow_action_name": "Return to Sandbox Testing"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:58:18.003883",
+  "name": "Start Sales Assessment",
+  "workflow_action_name": "Start Sales Assessment"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:58:38.775865",
+  "name": "Submit for Sales Review",
+  "workflow_action_name": "Submit for Sales Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:58:55.746569",
+  "name": "Send Back to Sales",
+  "workflow_action_name": "Send Back to Sales"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:59:12.998130",
+  "name": "Approve for ICT Handover",
+  "workflow_action_name": "Approve for ICT Handover"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:59:33.017532",
+  "name": "Complete ICT Handover",
+  "workflow_action_name": "Complete ICT Handover"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-09 11:59:53.611541",
+  "name": "Mark Not Proceeding",
+  "workflow_action_name": "Mark Not Proceeding"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-15 16:08:39.654246",
+  "name": "Submit for Review",
+  "workflow_action_name": "Submit for Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-15 16:10:33.797318",
+  "name": "Revise",
+  "workflow_action_name": "Revise"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-09-22 10:13:58.673029",
+  "name": "Start Network Review",
+  "workflow_action_name": "Start Network Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-09-22 13:02:29.053913",
+  "name": "Return to Technician",
+  "workflow_action_name": "Return to Technician"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-09-22 13:03:15.256249",
+  "name": "Resubmit to Network",
+  "workflow_action_name": "Resubmit to Network"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-10-02 05:44:00.466123",
+  "name": "Schedule Inspection",
+  "workflow_action_name": "Schedule Inspection"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-10-06 09:33:31.557232",
+  "name": "Waiting",
+  "workflow_action_name": "Waiting"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-10-06 10:24:50.231026",
+  "name": "Resume",
+  "workflow_action_name": "Resume"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-10-02 05:43:23.580221",
+  "name": "Start Planning",
+  "workflow_action_name": "Start Planning"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-10-06 09:31:58.902809",
+  "name": "Start Work",
+  "workflow_action_name": "Start Work"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-10-06 10:23:46.230636",
+  "name": "Block",
+  "workflow_action_name": "Block"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-10-06 10:27:10.814764",
+  "name": "Close",
+  "workflow_action_name": "Close"
+ }
+]

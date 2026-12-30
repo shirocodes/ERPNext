@@ -139,6 +139,14 @@ CUSTOMIZED_DOCTYPES = [
 ]
 fixtures = [
     {
+        "dt": "Role",
+        "filters": [
+            ["name", "not in", ["Administrator", "Guest", "All", "System Manager"]]
+        ],
+    },
+    {"dt": "Workflow State"},
+    {"dt": "Workflow Action Master"},
+    {
         "dt": "Workflow",
         "filters": [
             [
