@@ -223,7 +223,12 @@ fixtures = [
         "filters": [
             ["name", "in", ["CHUI eTIMS Submission", "Merchant Task","Merchant Progress Note"]]
         ],
-    },
+    },{
+        "dt": "Custom HTML Block",
+        "filters": [
+            ["name", "in", ["CHUI Merchant Integration Overview"]]
+        ],
+    }
 ]
 # DocType Class
 # ---------------
