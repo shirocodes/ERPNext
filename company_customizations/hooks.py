@@ -213,7 +213,10 @@ fixtures = [
     },
     {
         "dt": "Client Script",
-        "filters": [["dt", "in", CUSTOMIZED_DOCTYPES]],
+        "or_filters": [
+            ["dt", "in", CUSTOMIZED_DOCTYPES],
+            ["name", "in", ["Progress Tracker Lead","Progress Tracker finance","Progress Tracker Marketing","Progress Tracker ICT","API Integration Selection"]],
+        ]
     },{
         "dt": "DocType",
         "filters": [
