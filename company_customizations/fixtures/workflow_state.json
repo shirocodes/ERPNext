@@ -1,0 +1,326 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "question-sign",
+  "modified": "2026-04-10 18:40:53.817684",
+  "name": "Pending",
+  "style": "",
+  "workflow_state_name": "Pending"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "ok-sign",
+  "modified": "2026-04-10 18:40:53.819694",
+  "name": "Approved",
+  "style": "Success",
+  "workflow_state_name": "Approved"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "remove",
+  "modified": "2026-04-10 18:40:53.820974",
+  "name": "Rejected",
+  "style": "Danger",
+  "workflow_state_name": "Rejected"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-10-02 06:28:51.020871",
+  "name": "Submitted",
+  "style": "Success",
+  "workflow_state_name": "Submitted"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 15:08:06.663668",
+  "name": "Drafts",
+  "style": "Danger",
+  "workflow_state_name": "Drafts"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 15:10:11.193866",
+  "name": "Sales Assessment",
+  "style": "Primary",
+  "workflow_state_name": "Sales Assessment"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 15:10:32.113184",
+  "name": "Sales Review",
+  "style": "Warning",
+  "workflow_state_name": "Sales Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 15:11:24.964531",
+  "name": "Ready for ICT Handover",
+  "style": "Info",
+  "workflow_state_name": "Ready for ICT Handover"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 15:11:42.443122",
+  "name": "ICT Handover Completed",
+  "style": "Success",
+  "workflow_state_name": "ICT Handover Completed"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 11:44:41.834399",
+  "name": "Not Proceeding",
+  "style": "",
+  "workflow_state_name": "Not Proceeding"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 11:45:00.213167",
+  "name": "Reopen",
+  "style": "",
+  "workflow_state_name": "Reopen"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 15:12:29.732727",
+  "name": "Pending ICT Assessment",
+  "style": "Danger",
+  "workflow_state_name": "Pending ICT Assessment"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 15:13:06.220544",
+  "name": "ICT Assessment",
+  "style": "Primary",
+  "workflow_state_name": "ICT Assessment"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 15:14:00.701193",
+  "name": "Sandbox Testing",
+  "style": "Warning",
+  "workflow_state_name": "Sandbox Testing"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 15:14:07.302448",
+  "name": "Post-Sandbox Testing",
+  "style": "Info",
+  "workflow_state_name": "Post-Sandbox Testing"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 15:13:19.909874",
+  "name": "ICT Approved",
+  "style": "Success",
+  "workflow_state_name": "ICT Approved"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-09 11:47:28.127227",
+  "name": "Returned to Sales",
+  "style": "",
+  "workflow_state_name": "Returned to Sales"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 15:14:35.100686",
+  "name": "Pending Assessment",
+  "style": "Warning",
+  "workflow_state_name": "Pending Assessment"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 15:14:53.624398",
+  "name": "In assessment",
+  "style": "Info",
+  "workflow_state_name": "In assessment"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 15:15:11.132024",
+  "name": "Ready for Signoff",
+  "style": "Primary",
+  "workflow_state_name": "Ready for Signoff"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 15:44:39.957809",
+  "name": "Pending Signoff",
+  "style": "Warning",
+  "workflow_state_name": "Pending Signoff"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 15:44:06.162408",
+  "name": "FInance Review",
+  "style": "Info",
+  "workflow_state_name": "FInance Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-15 16:04:13.114430",
+  "name": "In Review",
+  "style": "",
+  "workflow_state_name": "In Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-09-22 09:56:29.546534",
+  "name": "Submitted to Network",
+  "style": "",
+  "workflow_state_name": "Submitted to Network"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-10 15:15:24.006165",
+  "name": "Completed",
+  "style": "Success",
+  "workflow_state_name": "Completed"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-10-02 06:17:19.451501",
+  "name": "Requested",
+  "style": "Warning",
+  "workflow_state_name": "Requested"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-10-02 06:16:52.944847",
+  "name": "Planning",
+  "style": "Info",
+  "workflow_state_name": "Planning"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-09-22 09:54:56.045616",
+  "name": "Draft",
+  "style": "",
+  "workflow_state_name": "Draft"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-10-06 09:20:13.183221",
+  "name": "Blocked",
+  "style": "",
+  "workflow_state_name": "Blocked"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-10-02 06:16:20.353577",
+  "name": "Scheduled",
+  "style": "Success",
+  "workflow_state_name": "Scheduled"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-10-06 09:18:09.107461",
+  "name": "Open",
+  "style": "",
+  "workflow_state_name": "Open"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-09-22 09:57:33.858450",
+  "name": "Under Network Review",
+  "style": "",
+  "workflow_state_name": "Under Network Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-10-06 09:20:01.217366",
+  "name": "Waiting",
+  "style": "",
+  "workflow_state_name": "Waiting"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-10-06 09:20:33.002248",
+  "name": "Closed",
+  "style": "",
+  "workflow_state_name": "Closed"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-09-22 09:58:00.059779",
+  "name": "Returned to Technician",
+  "style": "",
+  "workflow_state_name": "Returned to Technician"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-09-22 09:55:48.656856",
+  "name": "In Progress",
+  "style": "",
+  "workflow_state_name": "In Progress"
+ }
+]
