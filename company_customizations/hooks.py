@@ -30,6 +30,7 @@ app_include_js = [
 		#"/assets/company_customizations/js/company_customizations.js",
 		"/assets/company_customizations/js/approval_actions.js",
 ]
+
 # include js, css files in header of web template
 # web_include_css = "/assets/company_customizations/css/company_customizations.css"
 # web_include_js = "/assets/company_customizations/js/company_customizations.js"
@@ -146,6 +147,7 @@ fixtures = [
                     "Lead Sales Workflow",
                     "Marketing Operations Workflow",
                     "Finance Signoff Workflow",
+                    "Contract Approval Workflow"
                 ],
             ]
         ],
@@ -168,7 +170,10 @@ fixtures = [
 					"create_customer",
 					"get_customers",
 					"customer  data update",
-					"Company data update"
+					"Company data update",
+                    "Contract Record - Protect Submitted Documents",
+                    "Contract Record - Before Submit",
+                    "Contract Record - Before Save"
                 ],
             ]
         ],
@@ -199,7 +204,12 @@ fixtures = [
     {
         "dt": "Client Script",
         "filters": [["dt", "in", CUSTOMIZED_DOCTYPES]],
-    }
+    },{
+        "dt": "DocType",
+        "filters": [
+            ["name", "=", "CHUI eTIMS Submission"]
+        ],
+    },
 ]
 # DocType Class
 # ---------------
