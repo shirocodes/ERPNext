@@ -133,7 +133,86 @@ has_permission = {
 	"Approval Request":"company_customizations.approvals.permissions.has_approval_request_permission"
 	#"Event": "frappe.desk.doctype.event.event.has_permission",
 }
-
+CUSTOMIZED_DOCTYPES = [
+    "Customer",
+    "Chui Parcels",
+]
+fixtures = [
+    {
+        "dt": "Workflow",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "ICT Assessment Workflow",
+                    "Lead Sales Workflow",
+                    "Marketing Operations Workflow",
+                    "Finance Signoff Workflow",
+                    "Contract Approval Workflow"
+                ],
+            ]
+        ],
+    },{
+        "dt": "Server Script",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "ICT after save",
+                    "Finance Check from Marketing Ops",
+                    "Marketing Operations Gate",
+                    "Finance Signoff Gate",
+                    "Lead ICT Handover",
+                    "Lead Sales Gate",
+                    "ICT Assessment Gate",
+					"Post Parcel",
+					"update_customer",
+					"create_customer",
+					"get_customers",
+					"customer  data update",
+					"Company data update",
+                    "Contract Record - Protect Submitted Documents",
+                    "Contract Record - Before Submit",
+                    "Contract Record - Before Save"
+                ],
+            ]
+        ],
+    },{
+        "dt": "Notification",
+        "filters": [
+            [
+                "name",
+                "in",
+                [
+                    "Lead – Handed Over to ICT",
+                    "Finance – Decision",
+                    "ICT – Stage Changed",
+                    "Marketing Ops – New Assessment",
+                    "Finance – Signoff Required",
+                    "Lead – Sales Review Required"
+                ],
+            ]
+        ],
+    },{
+        "dt": "Custom Field",
+        "filters": [["dt", "in", CUSTOMIZED_DOCTYPES]],
+    },
+    {
+        "dt": "Property Setter",
+        "filters": [["doc_type", "in", CUSTOMIZED_DOCTYPES]],
+    },
+    {
+        "dt": "Client Script",
+        "filters": [["dt", "in", CUSTOMIZED_DOCTYPES]],
+    },{
+        "dt": "DocType",
+        "filters": [
+            ["name", "=", "CHUI eTIMS Submission"]
+        ],
+    },
+]
 # DocType Class
 # ---------------
 # Override standard doctype classes

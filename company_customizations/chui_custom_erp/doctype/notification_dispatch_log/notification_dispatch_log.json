@@ -1,0 +1,112 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-12-10 15:44:54.998656",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "notification_key",
+  "reference_doctype",
+  "sent_on",
+  "failed",
+  "reference_name",
+  "channel",
+  "recipient",
+  "status",
+  "error_message",
+  "notification"
+ ],
+ "fields": [
+  {
+   "fieldname": "failed",
+   "fieldtype": "Data",
+   "label": "failed"
+  },
+  {
+   "fieldname": "channel",
+   "fieldtype": "Select",
+   "label": "channel",
+   "options": "Email\nSystem Notification\nSMS\nWhatsApp"
+  },
+  {
+   "fieldname": "notification_key",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "notification_key",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Reference DocType",
+   "options": "DocType",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "reference_name",
+   "options": "reference_doctype"
+  },
+  {
+   "fieldname": "recipient",
+   "fieldtype": "Data",
+   "label": "recipient",
+   "reqd": 0
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "status",
+   "options": "Queued\nSent\nFailed"
+  },
+  {
+   "fieldname": "sent_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "sent on"
+  },
+  {
+   "fieldname": "error_message",
+   "fieldtype": "Small Text",
+   "label": "error_message"
+  },
+  {
+   "fieldname": "notification",
+   "fieldtype": "Link",
+   "label": "notification",
+   "options": "Notification"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-10 17:30:48.038322",
+ "modified_by": "Administrator",
+ "module": "Chui custom-erp",
+ "name": "Notification Dispatch Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
