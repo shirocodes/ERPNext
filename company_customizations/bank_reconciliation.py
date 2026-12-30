@@ -161,8 +161,8 @@ def get_linked_payments(
     #    matching_vouchers,
     #)
     vouchers = subtract_allocations(
-    	gl_account,
-    	matching_vouchers,
+        gl_account,
+        matching_vouchers,
     )
     return [voucher for voucher in vouchers if abs(float(voucher.get("paid_amount") or 0)) > 0.000001]
 
