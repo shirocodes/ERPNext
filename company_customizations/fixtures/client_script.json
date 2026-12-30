@@ -15,6 +15,17 @@
   "doctype": "Client Script",
   "dt": "Lead",
   "enabled": 1,
+  "modified": "2026-11-17 13:06:16.103715",
+  "module": null,
+  "name": "Number of delivery Automate",
+  "script": "const WEEKLY_DIVISOR = 7;\r\nconst MONTHLY_DIVISOR = 30;\r\n\r\nfrappe.ui.form.on('Lead', {\r\n    custom_no_of_deliveries(frm) {\r\n        sync_daily_nairobi(frm);\r\n    },\r\n\r\n    custom_deliveries_frequency(frm) {\r\n        sync_daily_nairobi(frm);\r\n    }\r\n});\r\n\r\nfunction sync_daily_nairobi(frm) {\r\n    const text = String(frm.doc.custom_no_of_deliveries || '')\r\n        .trim()\r\n        .replace(/,/g, '');\r\n\r\n    // Accept whole numbers or decimals only (e.g. 60 or 60.5).\r\n    if (!/^\\d+(\\.\\d+)?$/.test(text)) {\r\n        return;\r\n    }\r\n\r\n    const n = parseFloat(text);\r\n    const freq = frm.doc.custom_deliveries_frequency;\r\n\r\n    let daily = n;\r\n    if (freq === 'Weekly') {\r\n        daily = n / WEEKLY_DIVISOR;\r\n    } else if (freq === 'Monthly') {\r\n        daily = n / MONTHLY_DIVISOR;\r\n    }\r\n\r\n    // Always round up, never down.\r\n    daily = Math.ceil(daily);\r\n\r\n    frm.set_value('custom_daily_deliveries_nairobi_area', daily);\r\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Lead",
+  "enabled": 1,
   "modified": "2026-12-14 14:06:31.691478",
   "module": null,
   "name": "Progress Tracker Lead",
