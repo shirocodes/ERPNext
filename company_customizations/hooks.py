@@ -220,7 +220,7 @@ fixtures = [
     },{
         "dt": "DocType",
         "filters": [
-            ["name", "=", "CHUI eTIMS Submission"]
+            ["name", "in", ["CHUI eTIMS Submission", "Merchant Task","Merchant Progress Note"]]
         ],
     },
 ]
