@@ -136,6 +136,7 @@ has_permission = {
 CUSTOMIZED_DOCTYPES = [
     "Customer",
     "Chui Parcels",
+    "Lead"
 ]
 fixtures = [
     {
